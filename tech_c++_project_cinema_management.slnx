@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="tech_c++_project_cinema_management.vcxproj" Id="bc8a9376-d56e-4b36-b272-583dbab329e7" />
+</Solution>
