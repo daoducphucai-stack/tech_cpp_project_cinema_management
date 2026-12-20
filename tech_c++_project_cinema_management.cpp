@@ -1,6 +1,47 @@
 #include <iostream>
 #include <string>
+#include <iomanip>
 using namespace std;
+struct accout {
+	string username;
+	string password;
+};
+struct movies {
+	string moviecode;
+	string moviename;
+	string ticketprice;
+};
+void entermovielist(movies a[]) {
+	int count;
+	cout << "How many movies do you want to add to the list ?" << endl;
+	cin >> count;
+	cin.ignore();
+	for (int i = 0; i < count; i++) {
+		cout << "Enter movie code: " << endl;
+		getline(cin, a[i].moviecode);
+		cout << "Enter movie name: " << endl;
+		getline(cin, a[i].moviename);
+		cout << "Enter ticket price: " << endl;
+		getline(cin, a[i].ticketprice);
+	}
+}
+void displaymovielist(movies a[]) {
+	if (a[0].moviecode == "" || a[0].moviename == "" || a[0].ticketprice == "") {
+		cout << "Empty list";
+		managementMenu();
+	}
+	cout << "+------------+--------------------------------+---------------+\n";
+	cout << "| " << left << setw(10) << "Movie code";
+	cout << " | " << left << setw(30) << "Movie name";
+	cout << " | " << right << setw(13) << "Ticket price (VND)" << " |\n";
+	cout << "+------------+--------------------------------+---------------+\n";
+	for (int i = 0; i < 20 && a[i].moviecode != ""; i++) {
+		cout << "| " << left << setw(10) << a[i].moviecode;
+		cout << " | " << left << setw(30) << a[i].moviename;
+		cout << " | " << right << setw(13) << fixed << setprecision(0) << a[i].ticketprice << " |\n";
+	}
+	cout << "+------------+--------------------------------+---------------+\n";
+}
 void mainMenu() {
 	int choice1;
 	cout << "======= CINEMA =======" << endl;
@@ -28,11 +69,9 @@ void managementMenu() {
 	cout << "8. Revenue statistic" << endl;
 	cout << "9. Log out" << endl;
 	cout << "0. Exit" << endl;
+	int choice2;
+	cin >> choice2;
 }
-struct accout {
-	string username;
-	string password;
-};
 void logIn() {
 	int c = 0;
 	if (c == 3) {
@@ -53,5 +92,5 @@ void logIn() {
 	}
 }
 int main() {
-
+	movies a[20];
 }
